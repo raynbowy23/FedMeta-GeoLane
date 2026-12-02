@@ -2,26 +2,31 @@
 
 <div align="center">
 <p>
-<a href="https://arxiv.org/abs/2507.08743">Paper<a> | <a href="https://reitamaru.com">Rei Tamaru</a>, <a href="https://scholar.google.com/citations?user=0QzhzL0AAAAJ">Pei Li</a>, and <a href="https://scholar.google.com/citations?user=Kg5OoCUAAAAJ">Bin Ran</a> | University of Wisconsin–Madison</p>
+<a href="https://ieeexplore.ieee.org/document/11783100/">Paper (IEEE T-ITS)</a> | <a href="https://doi.org/10.1109/TITS.2026.3740049">DOI</a> | <a href="https://arxiv.org/abs/2507.08743">arXiv</a></p>
+<p><a href="https://reitamaru.com">Rei Tamaru</a>, <a href="https://scholar.google.com/citations?user=0QzhzL0AAAAJ">Pei Li</a>, and <a href="https://scholar.google.com/citations?user=Kg5OoCUAAAAJ">Bin Ran</a> | University of Wisconsin–Madison</p>
 </div>
 
 ---
 
-**Geo-ORBIT** (Geometrical Operational Roadway Blueprint with Integrated Twin) is a unified framework that integrates real-time lane detection, federated learning, and digital twin synchronization. It is designed to support active traffic management, infrastructure monitoring, and real-time scenario testing without relying on centralized data collection.
+**Geo-ORBIT** (Geometrical Operational Roadway Blueprint with Integrated Twin) is a unified framework that integrates real-time lane detection, federated learning, and digital twin synchronization. It supports active traffic management, infrastructure monitoring, and real-time scenario testing without relying on centralized data collection.
 
 At the core of Geo-ORBIT is **FedMeta-GeoLane**, a federated meta-learning-based lane detection model that adapts to scene-specific geometry using only vehicle trajectory data. By preserving privacy and reducing bandwidth, this system enables scalable deployment across diverse roadside camera environments.
 
 <figure style="text-align: center;">
-  <img src="figs/qualitative_result.png" width="100%">
-  <figcaption><b>Figure:</b> Qualitative comparison across four sites, with Keefe held out. Rows show the two external baselines (Qiu et al. and Ren), then the fixed baseline, the per-camera meta model, and the federated meta model; columns show Yahara, Mineral, CountyAB, and Keefe. Detected lanes are grouped by lane group and coloured left to right within each group, drawn over the human annotations in faint black.</figcaption>
+  <img src="figs/qualitative_result.jpg" width="100%">
+  <figcaption><b>Figure:</b> Qualitative comparison across four sites, with Keefe held out. Rows show the two external baselines, then the fixed baseline, the per-camera meta model, and the federated meta model. Detected lanes are grouped by lane group and coloured left to right within each group, drawn over the human annotations in faint black.</figcaption>
 </figure>
-  <!-- <figcaption><b>Figure:</b> Architecture of the federated meta-learning framework. The framework detects roadway geometry at local entities with local GeoLane models. The central server collects parameters from local entities with federated learning. The DT synchronizes road geometry and trajectories in a simulated environment.</figcaption> -->
 
 
 
 ## System Architecture
 
 Geo-ORBIT is composed of three modular and interconnected processes:
+
+<figure style="text-align: center;">
+  <img src="figs/geoorbit.png" width="100%">
+  <figcaption><b>Figure:</b> Architecture of the federated meta-learning framework. Each camera detects roadway geometry locally with its own GeoLane model and meta-learner, the central server aggregates the meta-learner parameters with federated learning, and the digital twin synchronizes road geometry and trajectories in a simulated environment.</figcaption>
+</figure>
 
 - **Detection Process**  
   Roadside cameras capture traffic video, from which vehicle trajectories are extracted and projected to GPS space.
@@ -66,7 +71,7 @@ Run the complete federated learning pipeline:
 ```bash
 bash run.sh
 ```
-This executes the defualt configuration with federated meta-learning on historical data.
+This executes the default configuration with federated meta-learning on historical data.
 
 ### Basic Usage
 1. Prepare camera calibration data.
@@ -141,7 +146,7 @@ Look at [the detailed process](./OpenDriveConversion/README.md) to create digita
 bash convert_sumo2xodr.sh camera_name
 ```
 
-2. Run trajectory synchroniztaion
+2. Run trajectory synchronization
 ```bash
 python OpenDriveConversion/det2sumo_sync.py \
     --camera_loc camera_name \
@@ -190,23 +195,19 @@ _Validated against independent human annotations, FedMeta-GeoLane detects lane g
 
 ### Lane Detection Accuracy
 
-Detection is scored against independent human lane annotations with one-to-one Hungarian matching at a 5 m threshold. Numbers below are means over three training seeds (the fixed baseline is deterministic). See the paper for the full geometry decomposition and calibration tables.
+Detection is scored against independent human lane annotations with one-to-one Hungarian matching at a 5 m threshold. Precision, recall, and F1 are pooled over the lanes of each split (50 annotated lanes at six seen sites, 38 at four unseen sites). The learned variants are means over three training seeds and the other rows are deterministic. See the paper for the full geometry decomposition and calibration tables.
 
 **Table: Lane-level detection against human annotations (precision / recall / F1)**
-| **Method** | **Seen P** | **Seen R** | **Seen F1** | **Unseen P** | **Unseen R** | **Unseen F1** |
+| Method | Seen P | Seen R | Seen F1 | Unseen P | Unseen R | Unseen F1 |
 |---|---|---|---|---|---|---|
-| OSM reference | 0.65 | 0.60 | 0.63 | 0.28 | 0.34 | 0.31 |
-| Qiu et al. | 0.63 | 0.44 | 0.52 | 0.38 | 0.16 | 0.22 |
-| Ren | 0.70 | 0.74 | 0.72 | 0.68 | 0.68 | 0.68 |
+| OSM reference | 0.65 | 0.60 | 0.625 | 0.28 | 0.34 | 0.310 |
+| Qiu et al. | 0.63 | 0.44 | 0.518 | 0.38 | 0.16 | 0.222 |
+| Ren | 0.70 | 0.74 | 0.718 | 0.68 | 0.68 | 0.684 |
 | GeoLane (baseline) | 0.83 | 0.60 | 0.698 | 0.81 | 0.55 | 0.656 |
-| Meta-GeoLane | 0.89 | 0.67 | **0.760** | 0.90 | 0.49 | 0.636 |
-| **FedMeta-GeoLane** | 0.88 | 0.67 | 0.757 | 0.91 | 0.53 | **0.666** |
+| Meta-GeoLane | 0.89 | 0.67 | 0.760 | 0.90 | 0.49 | 0.636 |
+| FedMeta-GeoLane | 0.88 | 0.67 | 0.757 | 0.91 | 0.53 | 0.666 |
 
-<figure style="text-align: center;">
-  <img src="figs/qualitative_result.png" width="100%">
-  <figcaption><b>Figure:</b> Qualitative comparison across four sites, with Keefe held out. Rows show the two external baselines (Qiu et al. and Ren), then the fixed baseline, the per-camera meta model, and the federated meta model; columns show Yahara, Mineral, CountyAB, and Keefe. Detected lanes are grouped by lane group and coloured left to right within each group, drawn over the human annotations in faint black.</figcaption>
-</figure>
-
+On seen sites the two learned variants are effectively tied (0.760 and 0.757) and both improve on the fixed baseline (0.698) in precision and recall. On the four unseen sites the federated model reaches 0.666 with a seed standard deviation of 0.022, which is above the per-camera meta model (0.636) and within seed noise of the fixed baseline (0.656). The GeoLane variants are the most precise detectors in the table at about 0.9 on unseen sites, but they are conservative and miss lanes. Ren's trajectory-clustering method recovers more lanes (recall 0.68 against 0.53) and has the highest unseen F1 at 0.684, matching 26 of 38 annotated lanes. The case for the federated model therefore rests on precision, label-free adaptation, and communication cost rather than on the best unseen F1.
 
 
 ### Transmission Cost Analysis
@@ -216,8 +217,8 @@ Detection is scored against independent human lane annotations with one-to-one H
 | Approach | Per camera | Fleet |
 |---|---|---|
 | Centralized (raw trajectories) | 0.35–4.3 MB | 12.9 MB |
-| FedMeta (parameters only) | **0.9 KB** | **5.4 KB** |
-| Reduction | **>99%** | **>99%** |
+| FedMeta (parameters only) | 0.9 KB | 5.4 KB |
+| Reduction | >99% | >99% |
 
 The federated meta-learner exchanges only the low-dimensional parameter vector (632 B upload, 262 B download per camera per round), so no raw trajectory or image content leaves the camera.
 
@@ -240,10 +241,12 @@ Geo-ORBIT connects real-world observations to virtual testbeds using a synchroni
 If you use this work in your research, please cite:
 
 ```bibtex
-@article{tamaru2025geo,
-  title={Geo-ORBIT: A Federated Digital Twin Framework for Scene-Adaptive Lane Geometry Detection},
+@article{tamaru2026geo,
+  title={{Geo-ORBIT}: A Federated Digital Twin Framework for Scene-Adaptive Lane Geometry Detection},
   author={Tamaru, Rei and Li, Pei and Ran, Bin},
-  journal={arXiv preprint arxiv:2507.08743},
-  year={2025}
+  journal={IEEE Transactions on Intelligent Transportation Systems},
+  year={2026},
+  publisher={IEEE},
+  doi={10.1109/TITS.2026.3740049}
 }
 ```
