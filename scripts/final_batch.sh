@@ -3,7 +3,7 @@
 # federated(fedavg ablation)} on the 6-seen split (uniform >5m exclusion rule).
 # The fedavg ablation is REQUIRED: perfedavg has never been compared to fedavg
 # post-lateral, and the paper may only claim the meta-init matters if it
-# survives this comparison across seeds. Rei runs this (paper numbers).
+# survives this comparison across seeds. Produces the paper numbers.
 # Resumable: skips runs whose snapshot already exists. ~12h for the full grid.
 #
 #   bash scripts/final_batch.sh
@@ -49,4 +49,4 @@ done
 
 echo "=== DONE ($(date +%H:%M)). Snapshots under $SNAP/. ==="
 echo "Score each with strategy_annotation_eval.py --fed_ckpt/--meta_ckpt_dir per snapshot,"
-echo "or ask Claude to aggregate (mean+/-std over seeds; claims only where they survive error bars)."
+echo "then aggregate with final_f1_aggregate.py (mean+/-std over seeds; claims only where they survive error bars)."

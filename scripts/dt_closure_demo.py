@@ -1,10 +1,10 @@
-"""R1.4 closed-loop dynamic-update demo: detection -> change flag -> TraCI
+"""Closed-loop dynamic-update demo: detection -> change flag -> TraCI
 lane closure -> re-simulation, one scenario (default US12_Monona).
 
 The closure is SYNTHESIZED in the input data and disclosed as such: window A
 detects on the full trajectories, window B on the trajectories with one
 detected lane's vehicles removed (a closed lane carries no traffic). What the
-demo exercises for real is the LOOP the reviewer asked about: the change
+demo exercises for real is the closed LOOP: the change
 detector flags the disappeared lane, the flag maps to a SUMO lane id through
 the same net the pipeline trains against, the closure is pushed into the
 RUNNING network via TraCI (no netconvert, no re-import), and the scene is
@@ -68,7 +68,7 @@ def map_lanes_to_net(net, lanes):
     """Detected-lane -> net-lane mapping robust to the schematic OSM offset.
 
     Absolute distances cannot resolve within-edge lane indices under the
-    warped 15-20 m reference offset (R1.3 decomposition), but two structures
+    warped 15-20 m reference offset (see the geometry decomposition), but two structures
     survive any smooth warp: travel DIRECTION (separates carriageways) and
     LATERAL ORDER (separates lanes within an edge). So: (1) assign each
     detected lane to its direction-consistent nearest EDGE, (2) within each

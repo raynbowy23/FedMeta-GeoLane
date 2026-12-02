@@ -28,7 +28,7 @@ logger = logging.getLogger(__name__)
 # US12_Whitney removed 2026-07-05: hard location with a model-independent failure
 # signature (all strategies score ~45 m consistency there, suggesting site-level
 # calibration or reference-geometry error, not detection differences). Like
-# JohnNolen it was added during the revision and is not in the reviewed set.
+# JohnNolen it is not in the paper's original camera set.
 SEEN_CLIENTS = [
     'US12_Todd', 'US12_Monona', 'US12_Yahara',
     'US12_Mineral', 'US12_University', 'US12_CountyAB',
@@ -40,12 +40,12 @@ SEEN_CLIENTS = [
 # near-horizon GCPs) and US12_Whitney (7.06 m) — every retained site is
 # 0.20-4.32 m (post-lateral audit, 2026-07-10).
 # CountyAB is retained because its large error is on the OSM REFERENCE side, not
-# detection. Excluded sites remain as the R1.3 calibration case studies; re-picking
+# detection. Excluded sites remain as the calibration case studies; re-picking
 # their GCPs (bringing them under 5 m) readmits them. JohnNolen removed separately
-# (not in the reviewed submission's camera set).
+# (not in the paper's original camera set).
 # US12_JohnNolen removed 2026-07-05: one of the hardest locations (dense multi-lane
 # arterial; its both-directions reference net also inflates lane counts) and not part
-# of the reviewed submission's camera set. Park stays — it is in the reviewed set.
+# of the paper's original camera set. Park stays — it is in the original set.
 # 2026-07-07: unseen set expanded to 4 sites (all fully provisioned: net +
 # calibration + preprocess). The I43 cameras are a different corridor from every
 # training site, testing generalization beyond the US12 scene family.

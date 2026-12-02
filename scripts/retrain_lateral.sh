@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Full three-strategy retrain after the lateral-coordinate histogram fix
 # (detection semantics changed; all prior checkpoints and tables are stale).
-# Rei runs this. Error-gated: stops on the first failed run.
+# Error-gated: stops on the first failed run.
 #
 #   bash scripts/retrain_lateral.sh
 set -euo pipefail

@@ -34,7 +34,7 @@ from LaneDetection.lane_detection.utils import SceneFeatureExtractor
 from LaneDetection.lane_detection.geo_learning import GeometricLearning
 import polars as pl
 
-# candidate columns (Rei picks four of these)
+# candidate columns (four of these are shown)
 DEFAULT_SITES = ['US12_Yahara', 'US12_Mineral', 'US12_CountyAB', 'US12_University', 'I43_Keefe']
 # Row display order: external baselines first, then ours (baseline labelled as ours).
 METHODS = [('qiu', 'Qiu et al.'), ('ren', 'Ren'), ('baseline', 'Baseline (ours)'),

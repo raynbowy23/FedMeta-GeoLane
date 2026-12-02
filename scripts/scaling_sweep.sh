@@ -7,7 +7,7 @@
 # n_train in {1, 3, 5}; 3 fixed camera draws per n (subset choice dominates at
 # small n, so draws provide the error bars); meta + federated(perfedavg);
 # seed 42. n=6 comes free from results/_final_batch (all 3 seeds). 18 runs,
-# smaller fleets train faster. Resumable. Rei runs this (paper numbers).
+# smaller fleets train faster. Resumable. Produces paper numbers.
 #
 #   bash scripts/scaling_sweep.sh
 set -euo pipefail

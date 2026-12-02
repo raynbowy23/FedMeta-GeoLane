@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Data-scarcity sweep for the FedMeta-vs-Meta-at-low-data hypothesis (and R1.2
-# minimum-traffic-volume). Trains meta and federated at several data fractions
+# Data-scarcity sweep for the FedMeta-vs-Meta-at-low-data hypothesis (and the
+# minimum-traffic-volume question). Trains meta and federated at several data fractions
 # and seeds, snapshotting each run's checkpoints so the annotation-F1 eval can
-# score them afterward. Rei runs this (produces paper numbers). ~7h for the full
+# score them afterward. Produces paper numbers. ~7h for the full
 # grid; it is resumable (skips runs whose snapshot already exists).
 #
 #   bash scripts/scarcity_sweep.sh

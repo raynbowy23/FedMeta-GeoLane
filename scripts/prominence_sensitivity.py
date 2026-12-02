@@ -9,8 +9,8 @@ trajectories, and sweeps the ``peak_prominence`` parameter.
 
 Purpose: show that the fixed ``prominence=1`` setting drops sparse / low-traffic
 lanes, and that lowering the (now meta-learned) ``peak_prominence`` recovers
-them -- the evidence behind the dedicated ``peak_prominence`` head and the
-response to reviewer comments R1.1 (lane count) and R1.2 (sparse lanes).
+them -- the evidence behind the dedicated ``peak_prominence`` head
+(lane count and sparse-lane recovery).
 
 The saved ``clustered_id`` column is what the original ``prominence=1`` run
 produced, so the ``p=1.0`` column must match it -- a built-in faithfulness check
